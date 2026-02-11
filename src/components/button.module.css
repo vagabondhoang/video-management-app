@@ -2,10 +2,16 @@
   padding: 8px;
   border: none;
   border-radius: 4px;
-  color: var(--white);
+  color: var(--green);
   cursor: pointer;
 }
 
 .primary {
   background: var(--green);
+  color: var(--white);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

@@ -7,6 +7,8 @@ export interface Video {
   id: number;
   catIds: number[];
   name: string;
+  releaseDate: string;
+  formats: Record<string, { res: string; size: number }>;
 }
 
 export interface Author {
@@ -20,4 +22,21 @@ export interface ProcessedVideo {
   name: string;
   author: string;
   categories: string[];
+  highestFormat: string;
+  releaseDate: string;
+  authorId: number;
+  categoryIds: number[];
 }
+
+export type AddVideoPayload = {
+  authorId: number;
+  video: Omit<Video, "id">;
+};
+
+export type UpdateVideoPayload = {
+  authorId: number;
+  video: Video;
+}
+
+export type VideoSubmitPayload = AddVideoPayload | UpdateVideoPayload;
+
